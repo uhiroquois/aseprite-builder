@@ -68,7 +68,8 @@ jobs:
       - name: Install Aseprite
         shell: bash
         run: |
-          git clone --recurse-submodules -j8 https://github.com/aseprite/aseprite --branch ${{ needs.create-release.outputs.release-tag }}
+          BASE="https://github.com"
+          git clone --recurse-submodules -j8 "${BASE}/aseprite/aseprite" --branch ${{ needs.create-release.outputs.release-tag }}
       - name: Install Skia
         working-directory: aseprite
         shell: bash
@@ -86,7 +87,12 @@ jobs:
             wget "${BASE}/${SKIA_REL}/Skia-Linux-Release-x64.zip"
             unzip Skia-Linux-Release-x64.zip -d skia
           fi
+      - name: Install Ninja (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: choco install ninja -y --no-progress
       - uses: aseprite/get-ninja@main
+        if: runner.os != 'Windows'
       - uses: ilammy/msvc-dev-cmd@v1
         if: runner.os == 'Windows'
       - name: Generating Makefiles
@@ -104,7 +110,7 @@ jobs:
           fi
 
           cmake -S . -B build -G Ninja \
-            -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+            -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }} \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=10.9 \
             -DENABLE_TESTS=OFF \
             -DENABLE_SCRIPTING=$enable_scripting \
