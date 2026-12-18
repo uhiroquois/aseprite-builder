@@ -73,16 +73,18 @@ jobs:
         working-directory: aseprite
         shell: bash
         run: |
+          BASE="https://github.com"
+          SKIA_REL="aseprite/skia/releases/download/m124-08a5439a6b"
           if [[ "${{ runner.os }}" == "Windows" ]]; then
             choco install wget -y --no-progress
-            wget https://github.com
+            wget "${BASE}/${SKIA_REL}/Skia-Windows-Release-x64.zip"
             mkdir -p skia
             tar -xf Skia-Windows-Release-x64.zip -C skia
           elif [[ "${{ runner.os }}" == "macOS" ]]; then
-            wget https://github.com
+            wget "${BASE}/${SKIA_REL}/Skia-macOS-Release-arm64.zip"
             unzip Skia-macOS-Release-arm64.zip -d skia
           else
-            wget https://github.com
+            wget "${BASE}/${SKIA_REL}/Skia-Linux-Release-x64.zip"
             unzip Skia-Linux-Release-x64.zip -d skia
           fi
       - uses: aseprite/get-ninja@main
