@@ -78,8 +78,7 @@ jobs:
           if [[ "${{ runner.os }}" == "Windows" ]]; then
             choco install wget -y --no-progress
             wget "${BASE}/${SKIA_REL}/Skia-Windows-Release-x64.zip"
-            mkdir -p skia
-            tar -xf Skia-Windows-Release-x64.zip -C skia
+            pwsh -NoProfile -Command "Expand-Archive -Path Skia-Windows-Release-x64.zip -DestinationPath skia -Force"
           elif [[ "${{ runner.os }}" == "macOS" ]]; then
             wget "${BASE}/${SKIA_REL}/Skia-macOS-Release-arm64.zip"
             unzip Skia-macOS-Release-arm64.zip -d skia
